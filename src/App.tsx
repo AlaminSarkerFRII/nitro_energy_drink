@@ -1,6 +1,8 @@
 import Navbar from "./components/navbar/Navbar";
 import Hero from "./components/hero/Hero";
 import Legacy from "./components/legacy/Legacy";
+import Products from "./components/products/Products";
+import Contact from "./components/contact";
 
 export default function App() {
   return (
@@ -13,12 +15,13 @@ export default function App() {
 
       {/* legacy section */}
 
-      <section
-        id="about"
-        className="relative w-full overflow-hidden bg-[radial-gradient(60%_50%_at_75%_60%,#141414_0%,var(--color-background)_70%)] py-10 md:py-0"
-      >
-        <Legacy />
-      </section>
+      <Legacy />
+
+      {/* products section */}
+      <Products />
+
+      {/* contact section */}
+      <Contact />
     </main>
   );
 }

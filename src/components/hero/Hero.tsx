@@ -40,7 +40,7 @@ export default function Hero() {
 
       {/* Bottom row */}
       <motion.div
-        className="mx-auto grid w-[min(1745px,calc(100%_-_64px))] grid-cols-1 items-center justify-items-start gap-7 pt-6 pb-10 md:grid-cols-[1fr_auto_1fr] md:justify-items-stretch md:pt-[clamp(24px,4vw,70px)] md:pb-[clamp(40px,8vw,150px)]"
+        className="mx-auto grid w-[min(1745px,calc(100%_-_40px))] md:w-[min(1745px,calc(100%_-_64px))] grid-cols-1 items-center justify-items-start gap-7 pt-6 pb-10 md:grid-cols-[1fr_auto_1fr] md:justify-items-stretch md:pt-[clamp(24px,4vw,70px)] md:pb-[clamp(40px,8vw,150px)]"
         initial={reduceMotion ? false : { opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease, delay: 0.7 }}
@@ -53,7 +53,7 @@ export default function Hero() {
         <div className="flex gap-4 md:gap-[30px]">
           <a
             href="#shop"
-            className="flex h-[42px] w-[130px] items-center justify-center bg-white text-xs font-medium text-[#050505] transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent md:w-[148px]"
+            className="flex h-[42px] w-[130px] items-center justify-center border border-[#8a8a8a] text-xs font-medium text-black bg-white transition-colors hover:text-white hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent md:w-[148px]"
           >
             Buy Now
           </a>
