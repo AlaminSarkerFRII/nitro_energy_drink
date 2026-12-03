@@ -1,12 +1,27 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&family=Exo+2:ital,wght@1,800;1,900&display=swap');
 
 @import "tailwindcss";
-@import "src/styles/variables.css";
+@import "/src/styles/variables.css";
 
 /* Tailwind tokens (gives you text-accent, bg-accent, border-accent ...) */
 @theme {
   --color-accent: #E0E600;
+
+  /* Display face for big taglines. Sakana is a Figma font; if you have the
+     file, add an @font-face for it and it will be used automatically.
+     Exo 2 Black Italic is the fallback. */
+  --font-display: "Sakana", "Exo 2", "Montserrat", sans-serif;
 }
+
+/*
+@font-face {
+  font-family: "Sakana";
+  src: url("./assets/fonts/Sakana.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+*/
 
 /*
   NOTE: the old `* { margin:0; padding:0; box-sizing }` reset was removed.

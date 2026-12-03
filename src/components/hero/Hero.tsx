@@ -11,7 +11,7 @@ const socials = [
   { label: "LinkedIn", href: "#", Icon: LinkedinIcon },
 ];
 
-const ease = [0.2, 0.7, 0.2, 1] as const;
+const ease: [number, number, number, number] = [0.2, 0.7, 0.2, 1];
 
 export default function Hero() {
   const reduceMotion = useReducedMotion() ?? false;
