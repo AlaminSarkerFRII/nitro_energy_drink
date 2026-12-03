@@ -1,0 +1,28 @@
+
+:root {
+  /* Background */
+  --color-background: #050505;
+  --color-surface: #101010;
+
+  /* Brand */
+  --color-primary: #DDEB20;
+  --color-primary-hover: #E5F12A;
+
+  /* Typography */
+  --color-text: #FFFFFF;
+  --color-text-muted: #999999;
+
+  /* Borders */
+  --color-border: #333333;
+
+  /* Fonts */
+  --font-heading: 'Montserrat', sans-serif;
+  --font-body: 'Poppins', sans-serif;
+
+  /* Layout */
+  --container-width: 1760px;
+  --page-padding: 4.2%;
+
+  /* Effects */
+  --transition-default: 0.3s ease;
+}
