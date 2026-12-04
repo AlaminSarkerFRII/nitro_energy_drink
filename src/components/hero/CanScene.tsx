@@ -20,7 +20,15 @@ const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
    Layout values mirror the Figma frame: 54% of the stage width,
    centred at 49.4% / 38%.
 ------------------------------------------------------------------- */
-function Can({ pointer, reduceMotion }: { pointer: RefObject<Pointer>; reduceMotion: boolean }) {
+function Can({
+  pointer,
+  anchorY,
+  reduceMotion,
+}: {
+  pointer: RefObject<Pointer>;
+  anchorY: RefObject<number>;
+  reduceMotion: boolean;
+}) {
   const group = useRef<Group>(null);
   const material = useRef<MeshBasicMaterial>(null);
   const texture = useTexture(canImg) as Texture;
@@ -32,7 +40,6 @@ function Can({ pointer, reduceMotion }: { pointer: RefObject<Pointer>; reduceMot
   const height = width * (img.height / img.width);
 
   const baseX = (mobile ? 0 : 0.494 - 0.5) * size.width;
-  const baseY = (0.5 - (mobile ? 0.4 : 0.38)) * size.height;
 
   useFrame(({ clock }, delta) => {
     const g = group.current;
@@ -43,6 +50,8 @@ function Can({ pointer, reduceMotion }: { pointer: RefObject<Pointer>; reduceMot
     const p = reduceMotion ? 1 : easeOutCubic(MathUtils.clamp((t - 0.15) / 0.9, 0, 1));
 
     m.opacity = p;
+    // vertical centre of the NITRO title, as a fraction of the stage height
+    const baseY = (0.5 - anchorY.current) * size.height;
     g.position.y = baseY - (1 - p) * size.height * 0.08;
     g.rotation.z = -0.05 * (1 - p);
 
@@ -54,7 +63,7 @@ function Can({ pointer, reduceMotion }: { pointer: RefObject<Pointer>; reduceMot
   });
 
   return (
-    <group ref={group} position={[baseX, baseY, 0]}>
+    <group ref={group} position={[baseX, 0, 0]}>
       <mesh>
         <planeGeometry args={[width, height]} />
         <meshBasicMaterial ref={material} map={texture} transparent opacity={0} toneMapped={false} />
@@ -63,7 +72,15 @@ function Can({ pointer, reduceMotion }: { pointer: RefObject<Pointer>; reduceMot
   );
 }
 
-function Scene({ pointer, reduceMotion }: { pointer: RefObject<Pointer>; reduceMotion: boolean }) {
+function Scene({
+  pointer,
+  anchorY,
+  reduceMotion,
+}: {
+  pointer: RefObject<Pointer>;
+  anchorY: RefObject<number>;
+  reduceMotion: boolean;
+}) {
   const size = useThree((s) => s.size);
   // Place the camera so 1 world unit == 1 CSS pixel at z = 0
   const z = size.height / 2 / Math.tan(MathUtils.degToRad(FOV / 2));
@@ -86,14 +103,38 @@ function Scene({ pointer, reduceMotion }: { pointer: RefObject<Pointer>; reduceM
       )}
 
       <Suspense fallback={null}>
-        <Can pointer={pointer} reduceMotion={reduceMotion} />
+        <Can pointer={pointer} anchorY={anchorY} reduceMotion={reduceMotion} />
       </Suspense>
     </>
   );
 }
 
-export default function CanScene({ reduceMotion }: { reduceMotion: boolean }) {
+export default function CanScene({
+  reduceMotion,
+  anchorRef,
+}: {
+  reduceMotion: boolean;
+  anchorRef: RefObject<HTMLElement | null>;
+}) {
   const pointer = useRef<Pointer>({ x: 0, y: 0 });
+  const anchorY = useRef(0.58); // fallback until measured
+
+  // Keep the can vertically centred on the title, at every screen size
+  useEffect(() => {
+    const title = anchorRef.current;
+    const stage = title?.offsetParent as HTMLElement | null;
+    if (!title || !stage) return;
+    const measure = () => {
+      if (stage.clientHeight) {
+        anchorY.current = (title.offsetTop + title.offsetHeight / 2) / stage.clientHeight;
+      }
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(title);
+    ro.observe(stage);
+    return () => ro.disconnect();
+  }, [anchorRef]);
 
   useEffect(() => {
     const onMove = (e: PointerEvent) => {
@@ -106,7 +147,7 @@ export default function CanScene({ reduceMotion }: { reduceMotion: boolean }) {
 
   return (
     <Canvas dpr={[1, 2]} gl={{ alpha: true, antialias: true }}>
-      <Scene pointer={pointer} reduceMotion={reduceMotion} />
+      <Scene pointer={pointer} anchorY={anchorY} reduceMotion={reduceMotion} />
     </Canvas>
   );
 }
